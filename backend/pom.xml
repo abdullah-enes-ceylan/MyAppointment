@@ -5,7 +5,14 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.0.7</version>
+		<!-- 4.0.7 -> 4.0.11 (ayni 4.0.x hattinda yama surumu, guvenlik icin):
+		     yonetilen Tomcat 11.0.22 -> 11.0.30 (CVE-2026-86350, HTTP/2
+		     istek karismasi/smuggling) ve PostgreSQL JDBC 42.7.11 -> 42.7.15
+		     (CVE-2026-54291, CVE-2026-134841..134848) icin. Dependabot bu
+		     ikisini uyarmadi: ikisi de dogrudan degil, parent'in yonettigi
+		     surumler. 4.1.x'e minor gecis BILEREK yapilmadi; guvenlik
+		     duzeltmesi icin gerekmiyor, ayri bir is olarak degerlendirilir. -->
+		<version>4.0.11</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.randevu</groupId>
